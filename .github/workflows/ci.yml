@@ -1,8 +1,10 @@
 name: Static Site CI
 
+# AI assistance used to identify and correct workflow configuration mismatches.
+
 on:
   push:
-    branches: [ "develop" ]
+    branches: [ "main" ]
   pull_request:
 
 permissions:
@@ -13,7 +15,7 @@ jobs:
     name: Validate and package static site
     runs-on: ubuntu-latest
     env:
-      SITE_DIR: public
+      SITE_DIR: site
       OUTPUT_DIR: dist
     steps:
       - name: Check out repository
@@ -26,15 +28,14 @@ jobs:
           echo "Branch: $GITHUB_REF_NAME"
 
       - name: Validate site
-        working-directory: website
         run: bash scripts/validate-site.sh
 
       - name: Package site
         run: bash scripts/package-site.sh
 
       - name: Upload site artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: team-status-site
-          path: build/
+          path: dist/
           if-no-files-found: error
