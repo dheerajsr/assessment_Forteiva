@@ -20,7 +20,7 @@ Fix the workflow so that it:
 4. Packages the site into an output directory.
 5. Uploads the package as a workflow artifact.
 
-Do not remove the validation or packaging steps. Used ai comment in ci.yml if ai is used. Do not replace meaningful checks with `echo "success"`.
+Do not remove the validation or packaging steps. Used ai comment in ci.yml. Do not replace meaningful checks with `echo "success"`.
 
 ## Task 3 — Linux and shell troubleshooting 
 
